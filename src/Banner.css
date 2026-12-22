@@ -1,0 +1,44 @@
+.pipe { --a: #ffae52; --b: #ffe08a; margin: 4rem 0; padding: clamp(1rem, 4vw, 2.5rem); border: 1px solid color-mix(in srgb, var(--a) 45%, transparent); background: color-mix(in srgb, var(--a) 7%, transparent); backdrop-filter: blur(6px); clip-path: polygon(24px 0, 100% 0, 100% calc(100% - 24px), calc(100% - 24px) 100%, 0 100%, 0 24px); }
+.pipe[data-look="magic"] { --a: #a974ff; --b: #52d6ff; clip-path: none; border-radius: 32px; }
+.pipe h2 { margin: 0 0 2rem; text-align: center; }
+.pipe ol { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); list-style: none; margin: 0 0 1.5rem; padding: 0; }
+.pipe ol::before, .pipe ol::after { content: ""; position: absolute; top: 28px; left: 10%; height: 2px; width: 80%; background: color-mix(in srgb, var(--a) 30%, transparent); }
+.pipe ol::after { width: calc(80% * var(--p)); background: linear-gradient(90deg, var(--a), var(--b)); box-shadow: 0 0 12px var(--a); transition: width .6s ease; }
+.pipe ol li { position: relative; z-index: 1; min-width: 0; }
+.pipe button { display: grid; justify-items: center; gap: .6rem; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: .9rem; cursor: pointer; }
+.pipe i { width: 58px; height: 58px; display: grid; place-items: center; background: #0d0b14; color: var(--a); border: 2px solid color-mix(in srgb, var(--a) 40%, transparent); border-radius: 14px; transition: transform .3s, box-shadow .3s, border-color .3s; }
+.pipe[data-look="magic"] i { border-radius: 50%; }
+.pipe svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.pipe .done i { border-color: var(--a); }
+.pipe button[aria-pressed="true"] i { transform: scale(1.15); color: var(--b); box-shadow: 0 0 24px var(--a), inset 0 0 14px color-mix(in srgb, var(--a) 60%, transparent); }
+.pipe button:focus-visible i { outline: 3px solid var(--b); outline-offset: 4px; }
+.pipe .detail { min-height: 11rem; text-align: center; animation: rise .4s ease; }
+.pipe .detail p { max-width: 46ch; margin: .5rem auto 1rem; }
+.pipe .detail ul { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; list-style: none; padding: 0; margin: 0; }
+.pipe .detail li { padding: .3rem .8rem; font-size: .85rem; border: 1px solid var(--a); border-radius: 999px; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+@media (max-width: 560px) {
+  .pipe button { font-size: .7rem; }
+  .pipe i { width: 42px; height: 42px; }
+  .pipe svg { width: 20px; height: 20px; }
+  .pipe ol::before, .pipe ol::after { top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pipe *, .pipe ol::after { transition: none; animation: none; }
+}
+
+/* Keep the page's timeline styles (ol / li) out of the banner */
+section.pipe ol, section.pipe ul { border: 0; padding-left: 0; padding-right: 0; }
+section.pipe ol { padding-top: 0; padding-bottom: 0; margin: 0 0 2rem; }
+section.pipe li { margin: 0; border-left: 0; background: none; box-shadow: none; transform: none; }
+section.pipe li::before, section.pipe li::after { content: none; }
+section.pipe ol li { padding: 0; }
+section.pipe .detail ul { margin: 0; gap: .6rem; }
+section.pipe .detail li { padding: .35rem .9rem; border: 1px solid color-mix(in srgb, var(--a) 60%, transparent); background: color-mix(in srgb, var(--a) 14%, transparent); }
+
+@media (max-width: 560px) {
+  section.pipe { padding: 1.25rem .5rem; }
+  section.pipe h2 { font-size: 1.35rem; margin-bottom: 1.5rem; }
+  section.pipe .detail { padding: 0 .5rem; min-height: 12rem; }
+}
